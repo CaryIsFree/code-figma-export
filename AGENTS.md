@@ -388,32 +388,97 @@ This project uses MCP servers for enhanced AI agent capabilities. Configuration 
 
 ### Commit Message Format
 
-Follow [Conventional Commits](https://www.conventionalcommits.org/):
+Follow [Conventional Commits](https://www.conventionalcommits.org/) with subject + body structure:
 
 ```
-<type>(<scope>): <short description>
+<type>(<scope>): <subject>
 
-[optional body]
+<body>
 
 [optional footer]
 ```
 
-**Types:**
-- `feat` - New feature
-- `fix` - Bug fix
-- `docs` - Documentation only
-- `style` - Formatting, no code change
-- `refactor` - Code restructuring, no feature change
-- `test` - Adding/updating tests
-- `chore` - Build process, dependencies, tooling
+#### Subject Line (REQUIRED)
 
-**Examples:**
-```bash
-feat(codegen): add Button component detection
+- **Format:** `<type>(<scope>): <imperative description>`
+- **Max length:** 72 characters
+- **Capitalization:** lowercase after colon
+- **No period** at the end
+- **Imperative mood:** "add" not "added" or "adds"
+
+#### Body (RECOMMENDED for non-trivial changes)
+
+- Separated from subject by **one blank line**
+- Wrap at **80 characters**
+- Explain **what** and **why**, not how (code shows how)
+- Use bullet points for multiple items
+
+#### Types
+
+| Type | When to Use |
+|------|-------------|
+| `feat` | New feature or capability |
+| `fix` | Bug fix |
+| `docs` | Documentation only |
+| `style` | Formatting, whitespace, no code change |
+| `refactor` | Code restructuring, no behavior change |
+| `test` | Adding or updating tests |
+| `perf` | Performance improvement |
+| `chore` | Build process, dependencies, tooling |
+| `ci` | CI/CD configuration |
+| `revert` | Reverting a previous commit |
+
+#### Scopes (project-specific)
+
+| Scope | Applies To |
+|-------|------------|
+| `codegen` | Code generation pipeline |
+| `traverser` | Node traversal |
+| `detector` | Component detection |
+| `tailwind` | Tailwind class mapping |
+| `jsx` | JSX emission |
+| `ui` | Plugin UI (React) |
+| `main` | Main thread (sandbox) |
+| `shared` | Shared types/messages |
+| `test` | Test infrastructure |
+| `deps` | Dependencies |
+
+#### Examples
+
+**Simple (subject only):**
+```
+feat(detector): add Button component detection
+```
+
+**With body:**
+```
 fix(tailwind): correct class ordering for flex properties
-docs(agents): update MCP server configuration
-test(detector): add Card component fixture tests
-refactor(pipeline): extract style mapping to separate module
+
+The flex-direction class was being placed after justify-content,
+causing specificity issues in some edge cases.
+
+- Moved flex-direction to position 2 in ordering
+- Added regression test for nested flex containers
+```
+
+**Breaking change:**
+```
+feat(codegen)!: change IR node structure
+
+BREAKING CHANGE: IRNode.styles is now a Map instead of object.
+Migrate by replacing `node.styles.color` with `node.styles.get('color')`.
+```
+
+**Multi-line body with bullets:**
+```
+refactor(pipeline): extract style extraction to separate module
+
+Improves testability and reduces coupling between traverser and mapper.
+
+- Created src/main/codegen/style-extractor.ts
+- Moved extractStyles, extractLayout, extractTypography
+- Added unit tests for each extraction function
+- No behavior changes
 ```
 
 ### Git Commands Reference

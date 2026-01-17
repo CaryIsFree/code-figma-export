@@ -16,5 +16,6 @@ export interface ExportResult {
 export type PluginMessage =
   | { type: 'ready' }
   | { type: 'selection-changed'; payload: SelectionInfo | null }
+  | { type: 'export-request' }
   | { type: 'export-complete'; payload: ExportResult }
   | { type: 'error'; payload: { message: string } }

@@ -1,6 +1,22 @@
 export type NodeType = 'element' | 'component' | 'text'
 
-export type FigmaConstraint = 'MIN' | 'CENTER' | 'MAX' | 'STRETCH' | 'SCALE' | 'TOP' | 'BOTTOM' | 'LEFT' | 'RIGHT' | 'TOPLEFT' | 'TOPRIGHT' | 'BOTTOMLEFT' | 'BOTTOMRIGHT' | 'SCALE' | 'AUTO' | 'FIXED'
+export type FigmaConstraint =
+  | 'MIN'
+  | 'CENTER'
+  | 'MAX'
+  | 'STRETCH'
+  | 'SCALE'
+  | 'TOP'
+  | 'BOTTOM'
+  | 'LEFT'
+  | 'RIGHT'
+  | 'TOPLEFT'
+  | 'TOPRIGHT'
+  | 'BOTTOMLEFT'
+  | 'BOTTOMRIGHT'
+  | 'SCALE'
+  | 'AUTO'
+  | 'FIXED'
 
 export interface LayoutInfo {
   width: number
@@ -25,7 +41,7 @@ export interface ComponentMatch {
   component: 'Button' | 'Card' | 'Input' | 'Badge' | 'Avatar'
   confidence: number
   props: Record<string, unknown>
-  variant?: string
+  variant?: string | undefined
 }
 
 export interface IRNode {
@@ -36,5 +52,5 @@ export interface IRNode {
   styles: StyleMap
   layout: LayoutInfo
   children: IRNode[]
-  componentMatch?: ComponentMatch
+  componentMatch?: ComponentMatch | undefined
 }
