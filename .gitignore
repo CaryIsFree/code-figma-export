@@ -1,0 +1,114 @@
+# ============================================
+# FigmaExport .gitignore
+# Open-Source Build in Public
+# ============================================
+
+# --------------------------------------------
+# Private Documentation (internal only)
+# --------------------------------------------
+docs/
+SPEC.md
+.sisyphus/
+
+# --------------------------------------------
+# Dependencies
+# --------------------------------------------
+node_modules/
+.pnp/
+.pnp.js
+.yarn/
+
+# --------------------------------------------
+# Build Output
+# --------------------------------------------
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# --------------------------------------------
+# Environment & Secrets
+# --------------------------------------------
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+*.pem
+secrets/
+
+# --------------------------------------------
+# IDE & Editor
+# --------------------------------------------
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# --------------------------------------------
+# OS Generated
+# --------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+nul
+
+# --------------------------------------------
+# Testing & Coverage
+# --------------------------------------------
+coverage/
+.nyc_output/
+*.lcov
+playwright-report/
+test-results/
+
+# --------------------------------------------
+# Logs & Debug
+# --------------------------------------------
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# --------------------------------------------
+# Caches
+# --------------------------------------------
+.cache/
+.parcel-cache/
+.turbo/
+.eslintcache
+.prettiercache
+*.tscache
+.vite/
+
+# --------------------------------------------
+# Temporary Files
+# --------------------------------------------
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+
+# --------------------------------------------
+# Figma Plugin Specific
+# --------------------------------------------
+# Local development plugin files (if using symlinks)
+.figma/
+
+# --------------------------------------------
+# Optional: Uncomment if needed
+# --------------------------------------------
+# package-lock.json  # Some prefer to commit this
+# yarn.lock          # Some prefer to commit this
