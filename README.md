@@ -1,70 +1,76 @@
 # Figma to Code (shadcn/ui)
 
-[![GitHub stars](https://img.shields.io/github/stars/CarylsFree/code-figma-export?style=social)](https://github.com/CarylsFree/code-figma-export)
-[![npm version](https://img.shields.io/npm/v/code-figma-export?color=black)](https://www.npmjs.com/package/code-figma-export)
+> ⚠️ **ARCHIVED PROJECT** - This project is no longer actively maintained. See [Phase 0 Evaluation](#why-archived) below for reasoning.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Free forever, open source, built by shadcn developers for shadcn developers.**
+A Figma plugin that converts selected frames to production-ready React + Tailwind + shadcn/ui code.
 
-Instantly convert Figma designs into production-ready React code using Tailwind CSS and shadcn/ui. Stop manually transcribing styling properties and get clean, accessible code that matches your high standards.
+## Why Archived
 
-## ✨ Features (v1.0)
+After completing a full Phase 0 evaluation, this project was archived due to:
 
-We focus on quality over quantity. v1.0 delivers precise mapping for the core essentials:
+1. **Red Ocean Market** - Builder.io (4M+ installs), Anima (800K+), Locofy (500K+) dominate this space with VC funding
+2. **No 10x Advantage** - Token-aware output and shadcn detection are nice-to-have, not switching triggers
+3. **Distribution Problem** - Cannot out-market funded competitors as a solo founder
 
-- **🧱 Smart Component Detection:** Automatically recognizes and exports 5 core shadcn/ui components:
-  - `Button`
-  - `Card`
-  - `Input`
-  - `Badge`
-  - `Avatar`
-- **📐 Auto-Layout Intelligence:** Flawlessly translates Figma Auto Layout to Tailwind Flexbox classes (gap, padding, alignment).
-- **🎨 Token-Aware Output:** Generates clean Tailwind utility classes (e.g., `text-primary`, `bg-muted`) instead of hardcoded hex values.
-- **🛡️ Type-Safe:** Outputs strict TypeScript code with proper interface definitions.
-- **🚀 Production Ready:** Zero "spaghetti code". The output is structured, readable, and ready to drop into your `src` folder.
+See full analysis in:
 
-## 🛠️ Installation & Usage
+- [`phase-0-figma-export-evaluation.md`](phase-0-figma-export-evaluation.md) - Why this fails as a business
+- [`phase-0-drift-detection-evaluation.md`](phase-0-drift-detection-evaluation.md) - Alternative idea with better market fit
+- [`phase-0-complete-framework.md`](phase-0-complete-framework.md) - The evaluation framework used
 
-Currently in **Developer Preview**. To run the plugin locally:
+## What Was Built
 
-1.  **Clone the repository**
+The codebase is **complete and functional** (9,131 lines):
 
-    ```bash
-    git clone https://github.com/CarylsFree/code-figma-export.git
-    cd code-figma-export
-    ```
+| Component          | Status      | Location                                 |
+| ------------------ | ----------- | ---------------------------------------- |
+| Traverser          | ✅ Complete | `src/main/codegen/traverser.ts`          |
+| Layout Inference   | ✅ Complete | `src/main/codegen/layout-inference.ts`   |
+| Tailwind Mapper    | ✅ Complete | `src/main/codegen/tailwind-mapper.ts`    |
+| Component Detector | ✅ Complete | `src/main/codegen/component-detector.ts` |
+| JSX Emitter        | ✅ Complete | `src/main/codegen/jsx-emitter.ts`        |
+| Pipeline           | ✅ Complete | `src/main/codegen/pipeline.ts`           |
+| UI Components      | ✅ Complete | `src/ui/components/`                     |
 
-2.  **Install dependencies**
+### Features Implemented
 
-    ```bash
-    npm install
-    ```
+- **Smart Component Detection:** Button, Card, Input, Badge, Avatar
+- **Auto-Layout Intelligence:** Figma Auto Layout → Tailwind Flexbox
+- **Token-Aware Output:** `bg-primary`, `text-muted-foreground` instead of hex values
+- **Strict Class Ordering:** Layout → flex → spacing → sizing → typography → bg → borders → effects
 
-3.  **Build the plugin**
+## Running Locally
 
-    ```bash
-    npm run build
-    ```
+If you want to use or fork this code:
 
-4.  **Load in Figma**
-    - Open Figma Desktop App
-    - Go to **Menu** > **Plugins** > **Development** > **Import plugin from manifest...**
-    - Select the `manifest.json` file in this directory (or the `dist` folder if applicable).
+```bash
+# Clone
+git clone https://github.com/CarylsFree/code-figma-export.git
+cd code-figma-export
 
-## 🤝 Contributing
+# Install
+npm install
 
-We welcome contributions from the community! Whether it's adding new component detectors, improving layout logic, or fixing bugs.
+# Build
+npm run build
 
-Please read our [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
+# Load in Figma Desktop
+# Menu > Plugins > Development > Import plugin from manifest...
+# Select: dist/manifest.json
+```
 
-## 📄 License
+## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT - Feel free to fork, modify, or use as reference for your own projects.
 
-## 🌍 Community
+## Lessons Learned
 
-Join the conversation and help shape the future of open-source design tools:
+1. **Validate before building** - 9K lines of code written before realizing market was owned
+2. **Distribution > Features** - Better product doesn't win against 4M install head start
+3. **Phase 0 saves time** - The evaluation framework would have killed this idea in week 1, not week 8
 
-- [💬 Join our Discord](https://discord.gg/placeholder)
-- [🐛 Report Issues](https://github.com/CarylsFree/code-figma-export/issues)
-- [🐦 Follow on Twitter](https://twitter.com/placeholder)
+---
+
+_This repository is archived for reference. No issues, PRs, or support will be provided._
